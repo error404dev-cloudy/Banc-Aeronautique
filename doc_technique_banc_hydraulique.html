@@ -1,0 +1,1454 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Documentation Technique — Banc de Test Hydraulique</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --se-navy: #003D6B;
+    --se-green: #3DCD58;
+    --se-red: #C0392B;
+    --se-light: #F0F2F5;
+    --se-white: #FFFFFF;
+    --se-gray: #6B7280;
+    --se-border: #D1D5DB;
+    --se-dark: #1F2937;
+    --se-accent: #0072CE;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Barlow', sans-serif;
+    background: var(--se-light);
+    color: var(--se-dark);
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  /* ── COVER PAGE ── */
+  .cover {
+    min-height: 100vh;
+    background: var(--se-light);
+    display: flex;
+    flex-direction: column;
+    page-break-after: always;
+  }
+
+  .cover-topbar {
+    height: 6px;
+    background: linear-gradient(90deg, var(--se-navy) 70%, var(--se-red) 70%);
+  }
+
+  .cover-header {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    padding: 20px 48px;
+    gap: 16px;
+    border-bottom: 1px solid var(--se-border);
+    background: var(--se-white);
+  }
+
+  .cover-header .brand-sep {
+    width: 1px;
+    height: 28px;
+    background: var(--se-border);
+  }
+
+  .se-logo {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--se-green);
+    letter-spacing: 0.5px;
+  }
+
+  .flag-icon {
+    width: 32px;
+    height: 22px;
+    background: linear-gradient(to right, #002395 33%, #fff 33% 66%, #ED2939 66%);
+    border: 1px solid #ccc;
+    border-radius: 2px;
+  }
+
+  .cover-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 60px 80px;
+    max-width: 1000px;
+  }
+
+  .cover-tag {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--se-green);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 24px;
+  }
+
+  .cover-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 68px;
+    font-weight: 700;
+    color: var(--se-navy);
+    line-height: 1.0;
+    margin-bottom: 16px;
+  }
+
+  .cover-subtitle {
+    font-size: 20px;
+    color: var(--se-gray);
+    margin-bottom: 48px;
+    font-weight: 400;
+  }
+
+  .cover-divider {
+    width: 560px;
+    height: 1px;
+    background: var(--se-border);
+    margin-bottom: 40px;
+  }
+
+  .cover-meta {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px 48px;
+    max-width: 560px;
+  }
+
+  .cover-meta-item label {
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--se-green);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+
+  .cover-meta-item span {
+    font-size: 15px;
+    color: var(--se-dark);
+    font-weight: 500;
+  }
+
+  .cover-footer {
+    padding: 20px 48px;
+    display: flex;
+    justify-content: flex-end;
+    background: var(--se-white);
+    border-top: 1px solid var(--se-border);
+    font-size: 12px;
+    color: var(--se-gray);
+    font-weight: 500;
+  }
+
+  /* ── MAIN LAYOUT ── */
+  .page {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 48px 48px;
+  }
+
+  /* ── SECTION HEADERS ── */
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin: 56px 0 28px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid var(--se-navy);
+  }
+
+  .section-num {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--se-green);
+    line-height: 1;
+    min-width: 48px;
+  }
+
+  .section-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--se-navy);
+    letter-spacing: 0.3px;
+  }
+
+  /* ── COMPONENT CARDS ── */
+  .component-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+
+  .component-card {
+    background: var(--se-white);
+    border: 1px solid var(--se-border);
+    border-left: 4px solid var(--se-navy);
+    border-radius: 4px;
+    padding: 18px 20px;
+  }
+
+  .component-card.green-accent {
+    border-left-color: var(--se-green);
+  }
+
+  .component-card.red-accent {
+    border-left-color: var(--se-red);
+  }
+
+  .component-card.accent-accent {
+    border-left-color: var(--se-accent);
+  }
+
+  .comp-id {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--se-navy);
+    margin-bottom: 2px;
+  }
+
+  .comp-name {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--se-green);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+  }
+
+  .comp-desc {
+    font-size: 14px;
+    color: var(--se-dark);
+    line-height: 1.55;
+  }
+
+  .comp-roles {
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid var(--se-border);
+  }
+
+  .comp-roles li {
+    font-size: 13px;
+    color: var(--se-gray);
+    padding: 2px 0 2px 14px;
+    position: relative;
+  }
+
+  .comp-roles li::before {
+    content: '▸';
+    position: absolute;
+    left: 0;
+    color: var(--se-green);
+    font-size: 10px;
+    top: 4px;
+  }
+
+  /* ── PROCESS STEPS ── */
+  .process-container {
+    background: var(--se-white);
+    border: 1px solid var(--se-border);
+    border-radius: 6px;
+    overflow: hidden;
+    margin-bottom: 24px;
+  }
+
+  .process-step {
+    display: flex;
+    align-items: flex-start;
+    gap: 0;
+    border-bottom: 1px solid var(--se-border);
+  }
+
+  .process-step:last-child {
+    border-bottom: none;
+  }
+
+  .step-num-col {
+    background: var(--se-navy);
+    color: var(--se-white);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    min-width: 56px;
+    padding: 16px 0;
+    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    align-self: stretch;
+  }
+
+  .step-content {
+    padding: 16px 24px;
+    flex: 1;
+  }
+
+  .step-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--se-navy);
+    margin-bottom: 6px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .step-body {
+    font-size: 14px;
+    color: #374151;
+    line-height: 1.55;
+  }
+
+  .step-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 8px;
+  }
+
+  .tag {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 3px;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+  }
+
+  .tag-navy { background: #EBF2FA; color: var(--se-navy); }
+  .tag-green { background: #E6F9EA; color: #1a7a2e; }
+  .tag-red { background: #FDECEA; color: var(--se-red); }
+  .tag-gray { background: #F3F4F6; color: #4B5563; }
+
+  /* ── ALARM TABLE ── */
+  .alarm-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--se-white);
+    border: 1px solid var(--se-border);
+    border-radius: 6px;
+    overflow: hidden;
+    margin-bottom: 24px;
+    font-size: 14px;
+  }
+
+  .alarm-table thead tr {
+    background: var(--se-navy);
+    color: var(--se-white);
+  }
+
+  .alarm-table th {
+    padding: 12px 16px;
+    text-align: left;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  .alarm-table td {
+    padding: 11px 16px;
+    border-bottom: 1px solid var(--se-border);
+    vertical-align: top;
+  }
+
+  .alarm-table tr:last-child td { border-bottom: none; }
+  .alarm-table tr:nth-child(even) { background: #F9FAFB; }
+
+  .alarm-code {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--se-navy);
+  }
+
+  /* ── SAFETY RULES ── */
+  .rules-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-bottom: 24px;
+  }
+
+  .rules-box {
+    background: var(--se-white);
+    border: 1px solid var(--se-border);
+    border-radius: 6px;
+    overflow: hidden;
+  }
+
+  .rules-box-header {
+    padding: 12px 20px;
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .rules-box-header.do { background: #E6F9EA; color: #1a7a2e; }
+  .rules-box-header.dont { background: #FDECEA; color: var(--se-red); }
+
+  .rules-box ul { padding: 12px 20px 16px; list-style: none; }
+
+  .rules-box li {
+    font-size: 13px;
+    color: #374151;
+    padding: 4px 0 4px 16px;
+    position: relative;
+    line-height: 1.45;
+  }
+
+  .rules-box.do li::before {
+    content: '✓';
+    position: absolute;
+    left: 0;
+    color: var(--se-green);
+    font-weight: 700;
+  }
+
+  .rules-box.dont li::before {
+    content: '✗';
+    position: absolute;
+    left: 0;
+    color: var(--se-red);
+    font-weight: 700;
+  }
+
+  /* ── SUMMARY TABLE ── */
+  .summary-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--se-white);
+    border: 1px solid var(--se-border);
+    border-radius: 6px;
+    overflow: hidden;
+    font-size: 14px;
+    margin-bottom: 24px;
+  }
+
+  .summary-table thead tr { background: var(--se-navy); color: var(--se-white); }
+  .summary-table th {
+    padding: 11px 16px;
+    text-align: left;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  .summary-table td {
+    padding: 10px 16px;
+    border-bottom: 1px solid var(--se-border);
+  }
+
+  .summary-table tr:last-child td { border-bottom: none; }
+  .summary-table tr:nth-child(even) { background: #F9FAFB; }
+
+  .ref { font-family: 'Barlow Condensed', sans-serif; font-size: 15px; font-weight: 700; color: var(--se-navy); }
+
+  /* ── CALLOUT ── */
+  .callout {
+    display: flex;
+    gap: 14px;
+    padding: 16px 20px;
+    border-radius: 5px;
+    margin: 20px 0;
+    font-size: 14px;
+    align-items: flex-start;
+  }
+
+  .callout.warning {
+    background: #FEF3C7;
+    border-left: 4px solid #F59E0B;
+    color: #78350F;
+  }
+
+  .callout.danger {
+    background: #FDECEA;
+    border-left: 4px solid var(--se-red);
+    color: #7F1D1D;
+  }
+
+  .callout.info {
+    background: #EBF2FA;
+    border-left: 4px solid var(--se-navy);
+    color: var(--se-navy);
+  }
+
+  .callout-icon { font-size: 18px; margin-top: 1px; flex-shrink: 0; }
+  .callout strong { font-weight: 700; display: block; margin-bottom: 3px; }
+
+  /* ── TOC ── */
+  .toc {
+    background: var(--se-white);
+    border: 1px solid var(--se-border);
+    border-radius: 6px;
+    overflow: hidden;
+    margin: 32px 0 48px;
+  }
+
+  .toc-header {
+    background: var(--se-navy);
+    color: var(--se-white);
+    padding: 14px 24px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+  }
+
+  .toc-list { padding: 8px 0; }
+
+  .toc-item {
+    display: flex;
+    align-items: center;
+    padding: 8px 24px;
+    gap: 12px;
+    border-bottom: 1px solid var(--se-border);
+    text-decoration: none;
+    color: var(--se-dark);
+    transition: background 0.15s;
+  }
+
+  .toc-item:last-child { border-bottom: none; }
+  .toc-item:hover { background: var(--se-light); }
+
+  .toc-num {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--se-green);
+    min-width: 28px;
+  }
+
+  .toc-name { font-size: 14px; font-weight: 500; }
+
+  /* ── INLINE HEADER ── */
+  .doc-topbar {
+    height: 6px;
+    background: linear-gradient(90deg, var(--se-navy) 70%, var(--se-red) 70%);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+  }
+
+  .doc-nav {
+    background: var(--se-white);
+    border-bottom: 1px solid var(--se-border);
+    padding: 14px 48px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 6px;
+    z-index: 9;
+  }
+
+  .nav-brand {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .nav-sep { width: 1px; height: 24px; background: var(--se-border); }
+
+  .nav-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--se-navy);
+  }
+
+  .nav-badge {
+    font-size: 11px;
+    font-weight: 700;
+    background: var(--se-light);
+    color: var(--se-gray);
+    padding: 3px 10px;
+    border-radius: 20px;
+    border: 1px solid var(--se-border);
+  }
+
+  /* ── PROS PARA ── */
+  .prose p { margin-bottom: 14px; font-size: 15px; line-height: 1.65; color: #374151; }
+
+  /* ── PHASE BLOCK ── */
+  .phase-block {
+    background: var(--se-navy);
+    color: var(--se-white);
+    border-radius: 5px;
+    padding: 10px 18px;
+    margin: 24px 0 12px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .phase-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--se-green);
+    flex-shrink: 0;
+  }
+
+  footer {
+    background: var(--se-navy);
+    color: rgba(255,255,255,0.6);
+    text-align: center;
+    padding: 20px;
+    font-size: 12px;
+    margin-top: 60px;
+  }
+
+  footer strong { color: var(--se-white); }
+</style>
+</head>
+<body>
+
+<!-- COVER -->
+<div class="cover">
+  <div class="cover-topbar"></div>
+  <div class="cover-header">
+    <div class="flag-icon"></div>
+    <div class="brand-sep"></div>
+    <div class="se-logo">Schneider Electric</div>
+  </div>
+  <div class="cover-body">
+    <div class="cover-tag">Dossier Technique · Promotion 2026</div>
+    <div class="cover-title">Banc de Test<br>Hydraulique</div>
+    <div class="cover-subtitle">Développement d'un système de contre-poussée aéronautique</div>
+    <div class="cover-divider"></div>
+    <div class="cover-meta">
+      <div class="cover-meta-item">
+        <label>Auteur</label>
+        <span>MR DUBOC JULES</span>
+      </div>
+      <div class="cover-meta-item">
+        <label>Promotion</label>
+        <span>2026</span>
+      </div>
+      <div class="cover-meta-item">
+        <label>Orientation</label>
+        <span>AIA / Ministère des Armées</span>
+      </div>
+      <div class="cover-meta-item">
+        <label>Projet</label>
+        <span>Développement Banc d'Essai</span>
+      </div>
+    </div>
+  </div>
+  <div class="cover-footer">Dossier Technique | Promotion 2026</div>
+</div>
+
+<!-- NAV -->
+<div class="doc-topbar"></div>
+<div class="doc-nav">
+  <div class="nav-brand">
+    <div class="se-logo" style="font-size:16px;">Schneider Electric</div>
+    <div class="nav-sep"></div>
+    <div class="nav-title">Banc de Test Hydraulique — Documentation Technique</div>
+  </div>
+  <div class="nav-badge">Promotion 2026</div>
+</div>
+
+<div class="page">
+
+  <!-- TABLE OF CONTENTS -->
+  <div class="toc">
+    <div class="toc-header">Table des matières</div>
+    <div class="toc-list">
+      <a class="toc-item" href="#s1"><span class="toc-num">1</span><span class="toc-name">But général du banc</span></a>
+      <a class="toc-item" href="#s2"><span class="toc-num">2</span><span class="toc-name">Alimentation et protection générale</span></a>
+      <a class="toc-item" href="#s3"><span class="toc-num">3</span><span class="toc-name">Contrôle réseau / phases</span></a>
+      <a class="toc-item" href="#s4"><span class="toc-num">4</span><span class="toc-name">Sécurité arrêt d'urgence (Pilz)</span></a>
+      <a class="toc-item" href="#s5"><span class="toc-num">5</span><span class="toc-name">Transformateur et commande 24 V</span></a>
+      <a class="toc-item" href="#s6"><span class="toc-num">6</span><span class="toc-name">Protections moteurs</span></a>
+      <a class="toc-item" href="#s7"><span class="toc-num">7</span><span class="toc-name">Moteurs et contacteurs</span></a>
+      <a class="toc-item" href="#s8"><span class="toc-num">8</span><span class="toc-name">Cycle et relais de commande</span></a>
+      <a class="toc-item" href="#s9"><span class="toc-num">9</span><span class="toc-name">Partie hydraulique et test</span></a>
+      <a class="toc-item" href="#s10"><span class="toc-num">10</span><span class="toc-name">Fonctionnement — étape par étape</span></a>
+      <a class="toc-item" href="#s11"><span class="toc-num">11</span><span class="toc-name">Tutoriel d'utilisation</span></a>
+      <a class="toc-item" href="#s12"><span class="toc-num">12</span><span class="toc-name">Consignes de sécurité</span></a>
+      <a class="toc-item" href="#s13"><span class="toc-num">13</span><span class="toc-name">Recherche de panne</span></a>
+      <a class="toc-item" href="#s14"><span class="toc-num">14</span><span class="toc-name">Récapitulatif des composants</span></a>
+    </div>
+  </div>
+
+  <!-- SECTION 1 -->
+  <div id="s1">
+    <div class="section-header">
+      <div class="section-num">01</div>
+      <div class="section-title">But général du banc</div>
+    </div>
+    <div class="prose">
+      <p>Le banc sert à tester une pièce hydraulique aéronautique, par exemple une pièce du système de contre-poussée d'un moteur d'avion. La contre-poussée aide l'avion à ralentir après l'atterrissage. Comme c'est un système critique, il est indispensable de vérifier la fiabilité de chaque composant hydraulique.</p>
+    </div>
+
+    <div class="component-grid" style="grid-template-columns: repeat(3, 1fr);">
+      <div class="component-card green-accent">
+        <div class="comp-id">Mise en pression</div>
+        <div class="comp-desc">Envoie de l'huile sous pression dans la pièce à tester via la pompe haute pression M1.</div>
+      </div>
+      <div class="component-card green-accent">
+        <div class="comp-id">Test de fuite</div>
+        <div class="comp-desc">Ferme le circuit et surveille si la pression reste stable pendant le temps de test T1.</div>
+      </div>
+      <div class="component-card green-accent">
+        <div class="comp-id">Résultat OK/NOK</div>
+        <div class="comp-desc">Indique si la pièce est conforme (KA6 = OK) ou défectueuse (KA5 = NOK/fuite).</div>
+      </div>
+      <div class="component-card">
+        <div class="comp-id">Dépressurisation</div>
+        <div class="comp-desc">Évacuation sécurisée de la pression via YV3 avant démontage de la pièce.</div>
+      </div>
+      <div class="component-card">
+        <div class="comp-id">Protection opérateur</div>
+        <div class="comp-desc">Arrêts d'urgence AU1/AU2, relais Pilz, gyrophares et buzzers de signalisation.</div>
+      </div>
+      <div class="component-card">
+        <div class="comp-id">Protection matériel</div>
+        <div class="comp-desc">Disjoncteurs moteurs, contrôle de phase RM35, surveillance température M3.</div>
+      </div>
+    </div>
+
+    <div class="callout info">
+      <div class="callout-icon">ℹ</div>
+      <div><strong>Principe de fonctionnement simplifié</strong>Le banc envoie de l'huile sous pression dans la pièce à tester, ferme le circuit, puis surveille si la pression descend. Si elle reste stable → pièce bonne. Si elle baisse → fuite ou défaut détecté.</div>
+    </div>
+  </div>
+
+  <!-- SECTION 2 -->
+  <div id="s2">
+    <div class="section-header">
+      <div class="section-num">02</div>
+      <div class="section-title">Alimentation et protection générale</div>
+    </div>
+    <div class="component-grid">
+      <div class="component-card">
+        <div class="comp-id">QG0</div>
+        <div class="comp-name">Interrupteur-sectionneur général</div>
+        <div class="comp-desc">Coupure générale de l'armoire. Met sous tension ou coupe complètement l'installation.</div>
+        <ul class="comp-roles">
+          <li>Autorise l'arrivée électrique générale</li>
+          <li>Permet la coupure pour maintenance</li>
+          <li>Isole électriquement l'armoire</li>
+        </ul>
+      </div>
+      <div class="component-card">
+        <div class="comp-id">QG1</div>
+        <div class="comp-name">Disjoncteur différentiel général</div>
+        <div class="comp-desc">Protection générale de l'installation. Coupe en cas de court-circuit, surintensité ou fuite de courant.</div>
+        <ul class="comp-roles">
+          <li>Protège l'ensemble du banc</li>
+          <li>Coupe en cas de défaut électrique</li>
+          <li>Détecte les défauts d'isolement</li>
+        </ul>
+      </div>
+      <div class="component-card green-accent">
+        <div class="comp-id">H1</div>
+        <div class="comp-name">Voyant présence tension</div>
+        <div class="comp-desc">S'allume quand l'armoire est alimentée. Indique à l'opérateur que le banc est sous tension.</div>
+        <ul class="comp-roles">
+          <li>H1 allumé = armoire alimentée</li>
+          <li>H1 éteint = vérifier QG0/QG1</li>
+        </ul>
+      </div>
+      <div class="component-card">
+        <div class="comp-id">Q0 / PC1</div>
+        <div class="comp-name">Protection + Prise de courant</div>
+        <div class="comp-desc">Q0 protège la prise PC1. PC1 permet de brancher un ordinateur, un appareil de mesure ou un outil de maintenance.</div>
+        <ul class="comp-roles">
+          <li>Usage maintenance uniquement</li>
+          <li>N'intervient pas dans le cycle</li>
+        </ul>
+      </div>
+      <div class="component-card red-accent">
+        <div class="comp-id">REP1</div>
+        <div class="comp-name">Répartiteur de terre</div>
+        <div class="comp-desc">Raccorde toutes les masses métalliques à la terre. Protection essentielle contre les défauts d'isolement.</div>
+        <ul class="comp-roles">
+          <li>Mise à la terre armoire, moteurs, châssis</li>
+          <li>Protection opérateur obligatoire</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 3 -->
+  <div id="s3">
+    <div class="section-header">
+      <div class="section-num">03</div>
+      <div class="section-title">Contrôle réseau / phases</div>
+    </div>
+    <div class="component-grid">
+      <div class="component-card accent-accent">
+        <div class="comp-id">RM35</div>
+        <div class="comp-name">Relais de protection réseau triphasé</div>
+        <div class="comp-desc">Surveille l'alimentation triphasée du banc en permanence.</div>
+        <ul class="comp-roles">
+          <li>Vérifie la présence des 3 phases</li>
+          <li>Contrôle l'ordre des phases</li>
+          <li>Détecte perte de phase, déséquilibre, sous/surtension</li>
+          <li>Empêche le démarrage si réseau défectueux</li>
+        </ul>
+      </div>
+      <div class="component-card accent-accent">
+        <div class="comp-id">KM6</div>
+        <div class="comp-name">Relais autorisation réseau OK</div>
+        <div class="comp-desc">Commandé par RM35. Colle si réseau OK, tombe si défaut réseau détecté.</div>
+        <ul class="comp-roles">
+          <li>RM35 OK → KM6 colle → banc autorisé</li>
+          <li>RM35 défaut → KM6 tombe → banc bloqué</li>
+          <li>Contact utilisé dans l'autorisation générale KA2</li>
+        </ul>
+      </div>
+      <div class="component-card red-accent">
+        <div class="comp-id">GYR1 / BZ1</div>
+        <div class="comp-name">Gyrophare + Buzzer défaut réseau</div>
+        <div class="comp-desc">Signalisation visuelle et sonore en cas de défaut RM35. GYR1 clignote, BZ1 sonne.</div>
+        <ul class="comp-roles">
+          <li>Alert immédiate opérateur</li>
+          <li>Actifs tant que RM35 est en défaut</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 4 -->
+  <div id="s4">
+    <div class="section-header">
+      <div class="section-num">04</div>
+      <div class="section-title">Sécurité arrêt d'urgence (Pilz)</div>
+    </div>
+    <div class="callout danger">
+      <div class="callout-icon">⚠</div>
+      <div><strong>Sécurité critique</strong>Le système Pilz est une protection de catégorie sécurité. Ne jamais shunter le relais KARS1 ni bloquer les contacts KM4/KM5 manuellement.</div>
+    </div>
+    <div class="component-grid">
+      <div class="component-card red-accent">
+        <div class="comp-id">KARS1</div>
+        <div class="comp-name">Relais de sécurité Pilz</div>
+        <div class="comp-desc">Gère les arrêts d'urgence. Coupe la machine de façon sécurisée en cas de danger.</div>
+        <ul class="comp-roles">
+          <li>Surveille AU1 et AU2</li>
+          <li>Oblige un réarmement manuel via SB1</li>
+          <li>Donne l'autorisation sécurité KM4/KM5</li>
+        </ul>
+      </div>
+      <div class="component-card red-accent">
+        <div class="comp-id">AU1 / AU2</div>
+        <div class="comp-name">Arrêts d'urgence</div>
+        <div class="comp-desc">Permettent l'arrêt immédiat du banc en cas de danger. Coupent l'autorisation sécurité instantanément.</div>
+        <ul class="comp-roles">
+          <li>Arrêt immédiat cycle et moteurs</li>
+          <li>Protection prioritaire opérateur</li>
+          <li>Doivent être relâchés avant réarmement</li>
+        </ul>
+      </div>
+      <div class="component-card">
+        <div class="comp-id">SB1</div>
+        <div class="comp-name">Bouton de réarmement sécurité</div>
+        <div class="comp-desc">Réarme KARS1 après un arrêt d'urgence ou à la mise sous tension. Valide la présence opérateur.</div>
+        <ul class="comp-roles">
+          <li>Le banc ne repart jamais seul après un AU</li>
+          <li>Appui obligatoire après correction du défaut</li>
+        </ul>
+      </div>
+      <div class="component-card">
+        <div class="comp-id">KM4 / KM5</div>
+        <div class="comp-name">Autorisations sécurité Pilz (2 voies)</div>
+        <div class="comp-desc">Commandés par KARS1. Leur collage prouve que la sécurité est validée sur deux voies indépendantes.</div>
+        <ul class="comp-roles">
+          <li>KARS1 OK → KM4 + KM5 collent</li>
+          <li>Contacts utilisés dans l'autorisation KA2</li>
+        </ul>
+      </div>
+      <div class="component-card green-accent">
+        <div class="comp-id">H2</div>
+        <div class="comp-name">Voyant sécurité OK</div>
+        <div class="comp-desc">S'allume si AU1/AU2 sont relâchés, KARS1 réarmé, KM4 et KM5 collés.</div>
+        <ul class="comp-roles">
+          <li>H2 allumé = sécurité prête</li>
+          <li>H2 éteint = vérifier AU et SB1</li>
+        </ul>
+      </div>
+      <div class="component-card red-accent">
+        <div class="comp-id">GYR2 / BZ2</div>
+        <div class="comp-name">Gyrophare + Buzzer défaut sécurité</div>
+        <div class="comp-desc">Actifs quand la sécurité est en défaut : AU appuyé, KARS1 non réarmé ou défaut Pilz.</div>
+        <ul class="comp-roles">
+          <li>Signal visuel et sonore immédiat</li>
+          <li>Actifs tant que sécurité non validée</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 5 -->
+  <div id="s5">
+    <div class="section-header">
+      <div class="section-num">05</div>
+      <div class="section-title">Transformateur et commande 24 V</div>
+    </div>
+    <div class="component-grid">
+      <div class="component-card">
+        <div class="comp-id">Q4</div>
+        <div class="comp-name">Protection amont transformateur</div>
+        <div class="comp-desc">Protège l'entrée de TR1 côté alimentation haute tension. Coupe en cas de défaut avant ou dans le transformateur.</div>
+      </div>
+      <div class="component-card accent-accent">
+        <div class="comp-id">TR1</div>
+        <div class="comp-name">Transformateur abaisseur</div>
+        <div class="comp-desc">Transforme 400 V / 230 V en 24 V pour alimenter la partie commande (relais, voyants, électrovannes).</div>
+        <ul class="comp-roles">
+          <li>Alimente la commande en basse tension</li>
+          <li>Rend la commande plus sécurisée</li>
+        </ul>
+      </div>
+      <div class="component-card">
+        <div class="comp-id">Q5</div>
+        <div class="comp-name">Protection aval transformateur</div>
+        <div class="comp-desc">Protège la sortie 24 V de TR1. Coupe si un défaut apparaît sur le circuit de commande basse tension.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 6 -->
+  <div id="s6">
+    <div class="section-header">
+      <div class="section-num">06</div>
+      <div class="section-title">Protections moteurs</div>
+    </div>
+    <div class="component-grid">
+      <div class="component-card">
+        <div class="comp-id">Q1</div>
+        <div class="comp-name">Protection moteur M1 (HP)</div>
+        <div class="comp-desc">Disjoncteur magnéto-thermique pour M1. Protège contre court-circuit, surcharge et blocage moteur.</div>
+      </div>
+      <div class="component-card">
+        <div class="comp-id">Q2</div>
+        <div class="comp-name">Protection moteur M2 (gavage)</div>
+        <div class="comp-desc">Disjoncteur magnéto-thermique pour M2. Protège la pompe de circulation/gavage.</div>
+      </div>
+      <div class="component-card">
+        <div class="comp-id">Q3</div>
+        <div class="comp-name">Protection moteur M3 (refroid.)</div>
+        <div class="comp-desc">Disjoncteur magnéto-thermique pour M3. Protège le moteur de refroidissement.</div>
+      </div>
+      <div class="component-card accent-accent" style="grid-column: span 3;">
+        <div class="comp-id">KA1</div>
+        <div class="comp-name">Relais contrôle protections moteurs</div>
+        <div class="comp-desc">Vérifie que Q1, Q2 et Q3 sont enclenchés et sans défaut. Colle si tout est OK, tombe dès qu'une protection déclenche. Son contact est utilisé dans l'autorisation générale KA2. Si KA1 tombe, le cycle est bloqué.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 7 -->
+  <div id="s7">
+    <div class="section-header">
+      <div class="section-num">07</div>
+      <div class="section-title">Moteurs et contacteurs</div>
+    </div>
+    <div class="component-grid">
+      <div class="component-card">
+        <div class="comp-id">KM1 / M1</div>
+        <div class="comp-name">Contacteur + Pompe haute pression</div>
+        <div class="comp-desc">KM1 alimente M1. M1 est la pompe haute pression — moteur principal du test. Monte la pression hydraulique et envoie l'huile vers la pièce à tester.</div>
+        <ul class="comp-roles">
+          <li>M1 démarre après M2 (gavage préalable)</li>
+          <li>Fonctionne pendant la montée en pression</li>
+          <li>S'arrête quand B1 détecte la pression cible</li>
+        </ul>
+      </div>
+      <div class="component-card">
+        <div class="comp-id">KM2 / M2</div>
+        <div class="comp-name">Contacteur + Pompe circulation/gavage</div>
+        <div class="comp-desc">KM2 alimente M2. M2 est la pompe de circulation — prépare le circuit avant la haute pression. Démarre en premier.</div>
+        <ul class="comp-roles">
+          <li>Fait circuler et amorce l'huile</li>
+          <li>Évite que M1 travaille à sec</li>
+          <li>Démarre systématiquement avant M1</li>
+        </ul>
+      </div>
+      <div class="component-card">
+        <div class="comp-id">KM3 / M3</div>
+        <div class="comp-name">Contacteur + Refroidissement huile</div>
+        <div class="comp-desc">KM3 alimente M3. M3 est le moteur de refroidissement (ventilateur, groupe froid ou pompe). Protège les pompes, joints et flexibles contre la surchauffe.</div>
+        <ul class="comp-roles">
+          <li>Commandé par détecteur de température B5</li>
+          <li>Démarre si huile trop chaude</li>
+          <li>S'arrête quand température redevient normale</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 8 -->
+  <div id="s8">
+    <div class="section-header">
+      <div class="section-num">08</div>
+      <div class="section-title">Cycle et relais de commande</div>
+    </div>
+    <div class="component-grid">
+      <div class="component-card accent-accent">
+        <div class="comp-id">KA2</div>
+        <div class="comp-name">Autorisation générale machine</div>
+        <div class="comp-desc">Colle seulement si toutes les conditions sont bonnes simultanément. Porte d'entrée du cycle.</div>
+        <ul class="comp-roles">
+          <li>KM6 OK (réseau phases)</li>
+          <li>KM4 + KM5 OK (sécurité Pilz)</li>
+          <li>KA1 OK (protections moteurs)</li>
+          <li>Niveau huile OK + pression sécurité OK</li>
+        </ul>
+      </div>
+      <div class="component-card green-accent">
+        <div class="comp-id">KA3</div>
+        <div class="comp-name">Départ cycle / cycle en cours</div>
+        <div class="comp-desc">Colle quand l'opérateur appuie sur départ cycle. Reste maintenu pendant tout le test. Autorise pompes et électrovannes.</div>
+        <ul class="comp-roles">
+          <li>KA3 collé = test en cours</li>
+          <li>Se maintient automatiquement</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 9 -->
+  <div id="s9">
+    <div class="section-header">
+      <div class="section-num">09</div>
+      <div class="section-title">Partie hydraulique et test</div>
+    </div>
+    <div class="component-grid">
+      <div class="component-card">
+        <div class="comp-id">YV1</div>
+        <div class="comp-name">Électrovanne mise en pression</div>
+        <div class="comp-desc">S'ouvre pendant la montée en pression. Laisse passer l'huile vers la pièce à tester. Se ferme quand la pression cible est atteinte (KA4).</div>
+      </div>
+      <div class="component-card">
+        <div class="comp-id">KA4</div>
+        <div class="comp-name">Relais pression test atteinte</div>
+        <div class="comp-desc">Commandé par le pressostat B1. Colle quand la pression cible est atteinte. Arrête M1, ferme YV1, isole via YV2 et lance T1.</div>
+      </div>
+      <div class="component-card">
+        <div class="comp-id">YV2</div>
+        <div class="comp-name">Électrovanne isolement test</div>
+        <div class="comp-desc">Isole la pièce en circuit fermé pendant le test de fuite. Empêche l'huile de circuler pendant l'observation de la pression.</div>
+      </div>
+      <div class="component-card accent-accent">
+        <div class="comp-id">T1</div>
+        <div class="comp-name">Temporisateur test de fuite</div>
+        <div class="comp-desc">Démarre quand KA4 colle. Définit la durée d'observation (ex : 60 à 120 s). Si la pression tient jusqu'à la fin → KA6 (OK).</div>
+      </div>
+      <div class="component-card red-accent">
+        <div class="comp-id">KA5</div>
+        <div class="comp-name">Relais défaut / fuite / NOK</div>
+        <div class="comp-desc">Colle si B2 détecte une chute de pression pendant T1. Signale fuite ou défaut. Lance la dépressurisation et empêche le verdict OK.</div>
+      </div>
+      <div class="component-card green-accent">
+        <div class="comp-id">KA6</div>
+        <div class="comp-name">Relais test OK</div>
+        <div class="comp-desc">Colle si T1 se termine sans activation de KA5. Valide la pièce testée et lance la dépressurisation normale.</div>
+      </div>
+      <div class="component-card">
+        <div class="comp-id">YV3</div>
+        <div class="comp-name">Électrovanne dépressurisation</div>
+        <div class="comp-desc">S'ouvre après test OK ou NOK. Renvoie l'huile vers le réservoir. Permet de démonter la pièce en sécurité.</div>
+      </div>
+      <div class="component-card">
+        <div class="comp-id">T2</div>
+        <div class="comp-name">Temporisateur dépressurisation</div>
+        <div class="comp-desc">Définit la durée d'ouverture de YV3. Laisse le temps au circuit de se vider complètement avant fin de cycle.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 10 -->
+  <div id="s10">
+    <div class="section-header">
+      <div class="section-num">10</div>
+      <div class="section-title">Fonctionnement — étape par étape</div>
+    </div>
+    <div class="process-container">
+      <div class="process-step">
+        <div class="step-num-col">1</div>
+        <div class="step-content">
+          <div class="step-title">Mise sous tension</div>
+          <div class="step-body">L'opérateur ferme QG0 puis enclenche QG1. Le voyant H1 s'allume confirmant que l'armoire est alimentée.</div>
+          <div class="step-tags"><span class="tag tag-navy">QG0 ON</span><span class="tag tag-navy">QG1 ON</span><span class="tag tag-green">H1 allumé</span></div>
+        </div>
+      </div>
+      <div class="process-step">
+        <div class="step-num-col">2</div>
+        <div class="step-content">
+          <div class="step-title">Contrôle réseau RM35</div>
+          <div class="step-body">Le RM35 vérifie les 3 phases. Si réseau OK → KM6 colle. Si défaut → GYR1 clignote, BZ1 sonne, le banc reste bloqué.</div>
+          <div class="step-tags"><span class="tag tag-navy">RM35 vérifie</span><span class="tag tag-green">KM6 colle</span><span class="tag tag-red">GYR1 / BZ1 si défaut</span></div>
+        </div>
+      </div>
+      <div class="process-step">
+        <div class="step-num-col">3</div>
+        <div class="step-content">
+          <div class="step-title">Réarmement sécurité</div>
+          <div class="step-body">L'opérateur vérifie qu'AU1 et AU2 sont relâchés, puis appuie sur SB1. KARS1 se réarme, KM4 et KM5 collent, H2 s'allume.</div>
+          <div class="step-tags"><span class="tag tag-gray">AU1/AU2 relâchés</span><span class="tag tag-navy">SB1 appuyé</span><span class="tag tag-green">H2 allumé</span></div>
+        </div>
+      </div>
+      <div class="process-step">
+        <div class="step-num-col">4</div>
+        <div class="step-content">
+          <div class="step-title">Protections moteurs</div>
+          <div class="step-body">Q1, Q2 et Q3 doivent être enclenchés sans défaut. Si tout est OK → KA1 colle. Sinon le cycle est bloqué.</div>
+          <div class="step-tags"><span class="tag tag-navy">Q1 Q2 Q3 OK</span><span class="tag tag-green">KA1 colle</span></div>
+        </div>
+      </div>
+      <div class="process-step">
+        <div class="step-num-col">5</div>
+        <div class="step-content">
+          <div class="step-title">Autorisation générale KA2</div>
+          <div class="step-body">Si KM6, KM4, KM5, KA1, niveau huile et pression sécurité sont tous OK → KA2 colle. Le banc est prêt.</div>
+          <div class="step-tags"><span class="tag tag-green">KA2 colle = banc prêt</span></div>
+        </div>
+      </div>
+      <div class="process-step">
+        <div class="step-num-col">6</div>
+        <div class="step-content">
+          <div class="step-title">Départ cycle</div>
+          <div class="step-body">L'opérateur appuie sur le bouton départ cycle. KA3 colle et se maintient. Le cycle est lancé.</div>
+          <div class="step-tags"><span class="tag tag-green">KA3 colle</span></div>
+        </div>
+      </div>
+      <div class="process-step">
+        <div class="step-num-col">7</div>
+        <div class="step-content">
+          <div class="step-title">Démarrage M2 — Gavage</div>
+          <div class="step-body">M2 démarre en premier. Il fait circuler l'huile, amorce le circuit et prépare la pompe haute pression pour éviter un démarrage à sec.</div>
+          <div class="step-tags"><span class="tag tag-navy">KM2 colle</span><span class="tag tag-navy">M2 démarre</span></div>
+        </div>
+      </div>
+      <div class="process-step">
+        <div class="step-num-col">8</div>
+        <div class="step-content">
+          <div class="step-title">Démarrage M1 — Montée en pression</div>
+          <div class="step-body">Quand M2 fonctionne, M1 démarre. YV1 s'ouvre. L'huile part vers la pièce à tester et la pression monte progressivement.</div>
+          <div class="step-tags"><span class="tag tag-navy">KM1 colle</span><span class="tag tag-navy">M1 démarre</span><span class="tag tag-navy">YV1 ouvre</span></div>
+        </div>
+      </div>
+      <div class="process-step">
+        <div class="step-num-col">9</div>
+        <div class="step-content">
+          <div class="step-title">Pression atteinte — KA4</div>
+          <div class="step-body">Le pressostat B1 détecte la pression cible. KA4 colle. M1 s'arrête, YV1 se ferme, YV2 isole le circuit, T1 démarre.</div>
+          <div class="step-tags"><span class="tag tag-green">KA4 colle</span><span class="tag tag-gray">M1 stop</span><span class="tag tag-gray">YV1 fermée</span><span class="tag tag-navy">T1 démarre</span></div>
+        </div>
+      </div>
+      <div class="process-step">
+        <div class="step-num-col">10</div>
+        <div class="step-content">
+          <div class="step-title">Test de fuite — Surveillance T1</div>
+          <div class="step-body">Pendant T1 la pièce reste sous pression. B2 surveille. Si pression baisse → KA5 colle (NOK). Si pression stable jusqu'à la fin → KA6 colle (OK).</div>
+          <div class="step-tags"><span class="tag tag-green">KA6 = test OK</span><span class="tag tag-red">KA5 = fuite NOK</span></div>
+        </div>
+      </div>
+      <div class="process-step">
+        <div class="step-num-col">11</div>
+        <div class="step-content">
+          <div class="step-title">Dépressurisation</div>
+          <div class="step-body">Après OK ou NOK : YV3 s'ouvre, T2 démarre. L'huile retourne au réservoir. Quand T2 est terminé, YV3 se referme, le cycle est fini.</div>
+          <div class="step-tags"><span class="tag tag-navy">YV3 ouvre</span><span class="tag tag-navy">T2 démarre</span><span class="tag tag-green">Cycle terminé</span></div>
+        </div>
+      </div>
+      <div class="process-step">
+        <div class="step-num-col">12</div>
+        <div class="step-content">
+          <div class="step-title">Refroidissement (si besoin)</div>
+          <div class="step-body">Si B5 détecte une température haute → KM3 colle, M3 démarre. Quand la température revient à la normale → M3 s'arrête automatiquement.</div>
+          <div class="step-tags"><span class="tag tag-navy">B5 → KM3 → M3</span><span class="tag tag-gray">Automatique</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 11 -->
+  <div id="s11">
+    <div class="section-header">
+      <div class="section-num">11</div>
+      <div class="section-title">Tutoriel d'utilisation</div>
+    </div>
+
+    <div class="phase-block"><div class="phase-dot"></div>Avant de commencer</div>
+    <div class="prose">
+      <p>L'opérateur doit porter les équipements de protection individuelle : lunettes de protection, chaussures de sécurité, gants adaptés si manipulation hydraulique, vêtements de travail. La zone de travail doit être propre et dégagée — aucun outil oublié, aucun flexible mal posé, aucune personne trop proche de la zone de test.</p>
+    </div>
+
+    <div class="callout warning">
+      <div class="callout-icon">⚠</div>
+      <div><strong>Ne pas utiliser le banc si :</strong>Un flexible est abîmé · un raccord fuit · un câble est coupé · un arrêt d'urgence est cassé · un voyant défaut est actif · le niveau d'huile est bas.</div>
+    </div>
+
+    <div class="phase-block"><div class="phase-dot"></div>Préparation de la pièce à tester</div>
+    <div class="prose">
+      <p>La pièce doit être propre, correctement fixée et compatible avec la pression du banc. Raccorder sur les bons flexibles : pression, retour, dépressurisation/drain si prévu, et prise de mesure pression.</p>
+    </div>
+
+    <div class="callout danger">
+      <div class="callout-icon">⛔</div>
+      <div><strong>Important</strong>Ne jamais raccorder ou débrancher un flexible sous pression.</div>
+    </div>
+
+    <div class="phase-block"><div class="phase-dot"></div>Mise sous tension</div>
+    <div class="process-container">
+      <div class="process-step">
+        <div class="step-num-col" style="font-size:14px; min-width:40px;">A</div>
+        <div class="step-content">
+          <div class="step-title">Fermer QG0</div>
+          <div class="step-body">Mettre l'interrupteur-sectionneur général sur ON.</div>
+        </div>
+      </div>
+      <div class="process-step">
+        <div class="step-num-col" style="font-size:14px; min-width:40px;">B</div>
+        <div class="step-content">
+          <div class="step-title">Enclencher QG1</div>
+          <div class="step-body">Mettre le disjoncteur différentiel général sur ON.</div>
+        </div>
+      </div>
+      <div class="process-step">
+        <div class="step-num-col" style="font-size:14px; min-width:40px;">C</div>
+        <div class="step-content">
+          <div class="step-title">Vérifier H1</div>
+          <div class="step-body">Le voyant doit s'allumer. Si H1 ne s'allume pas : vérifier QG0, QG1 et l'alimentation générale. Ne pas lancer le banc.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="phase-block"><div class="phase-dot"></div>Réarmement sécurité</div>
+    <div class="process-container">
+      <div class="process-step">
+        <div class="step-num-col" style="font-size:14px; min-width:40px;">A</div>
+        <div class="step-content">
+          <div class="step-title">Vérifier AU1 et AU2</div>
+          <div class="step-body">Les deux arrêts d'urgence doivent être relâchés (tournés et tirés si poussoir).</div>
+        </div>
+      </div>
+      <div class="process-step">
+        <div class="step-num-col" style="font-size:14px; min-width:40px;">B</div>
+        <div class="step-content">
+          <div class="step-title">Appuyer sur SB1</div>
+          <div class="step-body">Appuyer sur le bouton de réarmement. KARS1 se réarme.</div>
+        </div>
+      </div>
+      <div class="process-step">
+        <div class="step-num-col" style="font-size:14px; min-width:40px;">C</div>
+        <div class="step-content">
+          <div class="step-title">Vérifier H2</div>
+          <div class="step-body">H2 doit s'allumer. Sinon : vérifier AU1, AU2, KARS1 et portes/capots si présents. Ne pas lancer le cycle.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="phase-block"><div class="phase-dot"></div>Lancement du cycle</div>
+    <div class="prose">
+      <p>Quand toutes les conditions sont réunies (H1 allumé, H2 allumé, pas de défaut RM35, Q1/Q2/Q3 OK, niveau huile OK, pièce raccordée), appuyer sur le bouton départ cycle. KA3 colle et le cycle démarre.</p>
+    </div>
+
+    <div class="phase-block"><div class="phase-dot"></div>Pendant le cycle</div>
+    <div class="callout warning">
+      <div class="callout-icon">⚠</div>
+      <div><strong>Interdictions pendant T1 (test de fuite)</strong>Ne pas desserrer un raccord · ne pas débrancher la pièce · ne pas mettre la main sur une fuite · ne pas rester trop proche des flexibles sous pression.</div>
+    </div>
+
+    <div class="phase-block"><div class="phase-dot"></div>Fin de cycle et arrêt</div>
+    <div class="prose">
+      <p>Attendre la fin de T2 et vérifier que la pression est revenue à zéro avant de débrancher la pièce. Pour un arrêt normal : attendre la fin du cycle, vérifier pression à zéro, puis mettre QG0 sur OFF si fin d'utilisation.</p>
+    </div>
+    <div class="callout danger">
+      <div class="callout-icon">⛔</div>
+      <div><strong>Règle absolue</strong>On ne débranche jamais la pièce tant que la pression n'est pas à zéro.</div>
+    </div>
+  </div>
+
+  <!-- SECTION 12 -->
+  <div id="s12">
+    <div class="section-header">
+      <div class="section-num">12</div>
+      <div class="section-title">Consignes de sécurité</div>
+    </div>
+    <div class="rules-grid">
+      <div class="rules-box do">
+        <div class="rules-box-header do">✓ Ce qu'il faut faire</div>
+        <ul>
+          <li>Vérifier les flexibles avant utilisation</li>
+          <li>Vérifier le niveau d'huile</li>
+          <li>Vérifier les voyants avant démarrage</li>
+          <li>Attendre la validation sécurité H2</li>
+          <li>Utiliser uniquement les boutons prévus</li>
+          <li>Surveiller la pression pendant le cycle</li>
+          <li>Attendre la dépressurisation complète</li>
+          <li>Prévenir le responsable en cas de défaut</li>
+          <li>Respecter les consignes EPI</li>
+        </ul>
+      </div>
+      <div class="rules-box dont">
+        <div class="rules-box-header dont">✗ Ce qu'il ne faut pas faire</div>
+        <ul>
+          <li>Shunter une sécurité quelle qu'elle soit</li>
+          <li>Bloquer un contacteur à la main</li>
+          <li>Forcer un disjoncteur qui déclenche</li>
+          <li>Débrancher un flexible sous pression</li>
+          <li>Ignorer un gyrophare ou un buzzer</li>
+          <li>Utiliser le banc avec niveau huile bas</li>
+          <li>Démarrer si RM35 est en défaut</li>
+          <li>Ouvrir l'armoire sous tension sans habilitation</li>
+          <li>Toucher une fuite hydraulique à la main</li>
+          <li>Modifier les réglages sans autorisation</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="phase-block" style="background:#C0392B;"><div class="phase-dot"></div>Arrêt d'urgence</div>
+    <div class="prose">
+      <p>Appuyer sur AU1 ou AU2 uniquement en cas de danger réel : fuite importante, flexible qui bouge, bruit anormal, fumée, personne en danger, pression anormale, défaut électrique. Après activation : KARS1 tombe, KM4/KM5 tombent, moteurs arrêtés, GYR2 et BZ2 actifs.</p>
+    </div>
+    <div class="callout danger">
+      <div class="callout-icon">⛔</div>
+      <div><strong>Procédure après arrêt d'urgence</strong>1. Rechercher la cause · 2. Corriger le problème · 3. Relâcher AU1/AU2 · 4. Appuyer sur SB1 · 5. Relancer seulement si tout est sécurisé.</div>
+    </div>
+  </div>
+
+  <!-- SECTION 13 -->
+  <div id="s13">
+    <div class="section-header">
+      <div class="section-num">13</div>
+      <div class="section-title">Recherche de panne</div>
+    </div>
+    <table class="alarm-table">
+      <thead>
+        <tr>
+          <th>Symptôme</th>
+          <th>Causes possibles</th>
+          <th>Action recommandée</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="alarm-code">H1 ne s'allume pas</span></td>
+          <td>QG0 ouvert · QG1 déclenché · pas d'alimentation · fusible/protection coupée</td>
+          <td>Vérifier QG0, QG1 et l'alimentation générale</td>
+        </tr>
+        <tr>
+          <td><span class="alarm-code">GYR1 / BZ1 actifs</span></td>
+          <td>Phase manquante · mauvais ordre de phases · déséquilibre réseau · RM35 en défaut</td>
+          <td>Vérifier alimentation triphasée, ordre des phases. Prévenir le responsable.</td>
+        </tr>
+        <tr>
+          <td><span class="alarm-code">H2 ne s'allume pas</span></td>
+          <td>AU1 ou AU2 appuyé · SB1 non appuyé · KARS1 non réarmé · défaut sécurité</td>
+          <td>Vérifier et relâcher AU1/AU2, appuyer SB1</td>
+        </tr>
+        <tr>
+          <td><span class="alarm-code">GYR2 / BZ2 actifs</span></td>
+          <td>Arrêt d'urgence actif · KARS1 en défaut · porte ou capot ouvert</td>
+          <td>Résoudre le défaut sécurité puis réarmer via SB1</td>
+        </tr>
+        <tr>
+          <td><span class="alarm-code">Cycle ne démarre pas</span></td>
+          <td>KA2 non autorisé · sécurité non validée · RM35 défaut · Q1/Q2/Q3 déclenché · niveau huile bas · pression haute sécurité active</td>
+          <td>Vérifier tous les prérequis de KA2 un par un</td>
+        </tr>
+        <tr>
+          <td><span class="alarm-code">M1 ne démarre pas</span></td>
+          <td>M2 pas démarré · KM2 non collé · KA4 déjà actif · KA5 en défaut · Q1 déclenché · KM1 défaut</td>
+          <td>Vérifier M2 en premier, puis Q1, puis les relais de séquence</td>
+        </tr>
+        <tr>
+          <td><span class="alarm-code">Test toujours NOK</span></td>
+          <td>Pièce qui fuit · B2 mal réglé · flexible mal serré · YV2 ne ferme pas · pression instable</td>
+          <td>Vérifier étanchéité pièce et raccords, contrôler réglage B2 et YV2</td>
+        </tr>
+        <tr>
+          <td><span class="alarm-code">Pas de dépressurisation</span></td>
+          <td>YV3 non alimentée · T2 défaut · électrovanne bloquée · retour réservoir bouché</td>
+          <td>Vérifier alimentation YV3 et circuit retour réservoir</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- SECTION 14 -->
+  <div id="s14">
+    <div class="section-header">
+      <div class="section-num">14</div>
+      <div class="section-title">Récapitulatif des composants</div>
+    </div>
+    <table class="summary-table">
+      <thead>
+        <tr>
+          <th>Repère</th>
+          <th>Désignation</th>
+          <th>Rôle simplifié</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><span class="ref">QG0</span></td><td>Interrupteur-sectionneur général</td><td>Alimenter / couper l'armoire</td></tr>
+        <tr><td><span class="ref">QG1</span></td><td>Disjoncteur différentiel général</td><td>Protection générale électrique</td></tr>
+        <tr><td><span class="ref">RM35</span></td><td>Relais contrôle réseau triphasé</td><td>Vérifie les 3 phases</td></tr>
+        <tr><td><span class="ref">KM6</span></td><td>Relais autorisation réseau</td><td>Autorise si réseau OK</td></tr>
+        <tr><td><span class="ref">KARS1</span></td><td>Relais de sécurité Pilz</td><td>Gère les arrêts d'urgence</td></tr>
+        <tr><td><span class="ref">AU1 / AU2</span></td><td>Arrêts d'urgence</td><td>Arrêt immédiat de sécurité</td></tr>
+        <tr><td><span class="ref">SB1</span></td><td>Bouton réarmement sécurité</td><td>Reset Pilz après AU</td></tr>
+        <tr><td><span class="ref">KM4 / KM5</span></td><td>Autorisations sécurité (2 voies)</td><td>Prouvent que la sécurité est OK</td></tr>
+        <tr><td><span class="ref">TR1</span></td><td>Transformateur abaisseur</td><td>Fabrique le 24 V commande</td></tr>
+        <tr><td><span class="ref">Q1/Q2/Q3</span></td><td>Protections moteurs M1/M2/M3</td><td>Protègent les moteurs</td></tr>
+        <tr><td><span class="ref">KA1</span></td><td>Relais contrôle protections</td><td>Vérifie Q1, Q2, Q3 OK</td></tr>
+        <tr><td><span class="ref">KM1 / M1</span></td><td>Contacteur + Pompe HP</td><td>Monte la pression</td></tr>
+        <tr><td><span class="ref">KM2 / M2</span></td><td>Contacteur + Pompe gavage</td><td>Prépare l'huile et le circuit</td></tr>
+        <tr><td><span class="ref">KM3 / M3</span></td><td>Contacteur + Refroidissement</td><td>Refroidit l'huile si besoin</td></tr>
+        <tr><td><span class="ref">KA2</span></td><td>Autorisation générale</td><td>La machine est prête</td></tr>
+        <tr><td><span class="ref">KA3</span></td><td>Départ / cycle en cours</td><td>Test lancé</td></tr>
+        <tr><td><span class="ref">YV1</span></td><td>Électrovanne mise en pression</td><td>Laisse passer l'huile vers la pièce</td></tr>
+        <tr><td><span class="ref">KA4</span></td><td>Relais pression atteinte</td><td>La bonne pression est là</td></tr>
+        <tr><td><span class="ref">YV2</span></td><td>Électrovanne isolement</td><td>Ferme le circuit pour le test</td></tr>
+        <tr><td><span class="ref">T1</span></td><td>Temporisateur test fuite</td><td>Chronomètre du test</td></tr>
+        <tr><td><span class="ref">KA5</span></td><td>Relais défaut / NOK</td><td>Fuite détectée</td></tr>
+        <tr><td><span class="ref">KA6</span></td><td>Relais test OK</td><td>Pièce bonne</td></tr>
+        <tr><td><span class="ref">YV3</span></td><td>Électrovanne dépressurisation</td><td>Vide la pression</td></tr>
+        <tr><td><span class="ref">T2</span></td><td>Temporisateur dépressurisation</td><td>Durée de vidage</td></tr>
+        <tr><td><span class="ref">H1</span></td><td>Voyant sous tension</td><td>Armoire alimentée</td></tr>
+        <tr><td><span class="ref">H2</span></td><td>Voyant sécurité OK</td><td>Sécurité validée</td></tr>
+        <tr><td><span class="ref">GYR1/BZ1</span></td><td>Gyrophare + Buzzer réseau</td><td>Défaut réseau RM35</td></tr>
+        <tr><td><span class="ref">GYR2/BZ2</span></td><td>Gyrophare + Buzzer sécurité</td><td>Défaut sécurité Pilz</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+</div>
+
+<footer>
+  <strong>Banc de Test Hydraulique — Documentation Technique</strong> &nbsp;|&nbsp; MR DUBOC JULES &nbsp;|&nbsp; AIA / Ministère des Armées &nbsp;|&nbsp; Promotion 2026
+</footer>
+
+</body>
+</html>
